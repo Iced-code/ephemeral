@@ -1,0 +1,185 @@
+/* body {
+    background-color: rgb(177, 177, 177);
+    color: black;
+    font-family: monospace;
+
+    font-size: 50px;
+}
+
+#main {
+    padding: 30px;
+    border-radius: 4px;
+    background-color: rgb(227, 227, 227);
+} */
+
+
+
+
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #0a0a0a;
+  --surface: #111111;
+  --border: #222222;
+  --accent: #ff47ce;
+  --text-primary: #f0f0f0;
+  --text-muted: #666666;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text-primary);
+  font-family: 'DM Mono', monospace;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+/* Subtle grid background */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 60px 60px;
+  opacity: 0.4;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  width: min(680px, 90vw);
+}
+
+/* Label above the word */
+.hero::before {
+  content: '// RANDOM WORD';
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  color: var(--text-muted);
+  display: block;
+  margin-bottom: 1rem;
+}
+
+#word {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(5rem, 16vw, 10rem);
+  line-height: 0.9;
+  letter-spacing: 0.02em;
+  color: var(--text-primary);
+  word-break: break-word;
+  min-height: 1em;
+  transition: opacity 0.2s ease;
+}
+
+#word:empty::after {
+  content: '———';
+  color: var(--border);
+}
+
+/* Accent underline on the word */
+#word::after {
+  content: '';
+  display: block;
+  width: 100%;
+  height: 3px;
+  background: var(--accent);
+  margin-top: 0.3rem;
+  transform-origin: left;
+  animation: none;
+}
+
+#word.loading {
+  opacity: 0.3;
+}
+
+#definition {
+  font-size: 0.85rem;
+  font-weight: 300;
+  line-height: 1.75;
+  color: #999;
+  margin-top: 1.5rem;
+  max-width: 520px;
+  min-height: 3em;
+  font-style: italic;
+  transition: opacity 0.3s ease;
+}
+
+#definition:empty::after {
+  content: 'press the button to generate a word.';
+  color: var(--text-muted);
+  font-style: normal;
+}
+
+#definition.loading {
+  opacity: 0.2;
+}
+
+button {
+  margin-top: 3rem;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--bg);
+  background: var(--accent);
+  border: none;
+  padding: 0.85rem 2rem;
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.1s ease, box-shadow 0.15s ease;
+  box-shadow: 4px 4px 0px #cc2aae;
+}
+
+button:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px #cc2aae;
+}
+
+button:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px #cc2aae;
+}
+
+/* Bottom corner decoration */
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: -2rem;
+  right: -2rem;
+  width: 80px;
+  height: 80px;
+  border-right: 2px solid var(--border);
+  border-bottom: 2px solid var(--border);
+  pointer-events: none;
+}
+
+@media (max-width: 480px) {
+  button {
+    width: 100%;
+    text-align: center;
+  }
+}
